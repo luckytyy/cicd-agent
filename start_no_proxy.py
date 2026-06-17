@@ -36,13 +36,13 @@ def _patched_init(self, *args, **kwargs):
 requests.Session.__init__ = _patched_init
 print("[start_no_proxy] Monkey-patched requests.Session to disable proxy")
 
-# Set required env vars
-os.environ['DASHSCOPE_API_KEY'] = 'sk-d45b367fed8d4ca09cac59bc4b5b11f3'
-os.environ['GITLAB_URL'] = 'http://localhost:8929'
-os.environ['GITLAB_TOKEN'] = 'nimbus-pat-token-2024'
-os.environ['WEBHOOK_HOST'] = '0.0.0.0'
-os.environ['WEBHOOK_PORT'] = '8000'
-os.environ['WEBHOOK_SECRET'] = ''
+# Set required env vars (load from environment if available, else use defaults)
+os.environ.setdefault('DASHSCOPE_API_KEY', os.environ.get('DASHSCOPE_API_KEY', ''))
+os.environ.setdefault('GITLAB_URL', os.environ.get('GITLAB_URL', 'http://localhost:8929'))
+os.environ.setdefault('GITLAB_TOKEN', os.environ.get('GITLAB_TOKEN', ''))
+os.environ.setdefault('WEBHOOK_HOST', os.environ.get('WEBHOOK_HOST', '0.0.0.0'))
+os.environ.setdefault('WEBHOOK_PORT', os.environ.get('WEBHOOK_PORT', '8000'))
+os.environ.setdefault('WEBHOOK_SECRET', os.environ.get('WEBHOOK_SECRET', ''))
 
 # Change to project directory
 os.chdir(r'E:\projects\cicd-agent')
