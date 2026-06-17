@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "cicd-agent"
+version = "0.1.0"
+description = "CI/CD Pipeline Self-Healing Agent powered by Tongyi Qianwen"
+requires-python = ">=3.10"
+dependencies = [
+    "dashscope>=1.14.0",
+    "langchain>=0.1.0",
+    "langchain-community>=0.0.10",
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.27.0",
+    "python-gitlab>=4.4.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "pyyaml>=6.0",
+    "httpx>=0.26.0",
+    "tenacity>=8.2.0",
+    "structlog>=24.1.0",
+    "python-dotenv>=1.0.0",
+    "prometheus-client>=0.19.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+cicd-agent = "cicd_agent.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["cicd_agent*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

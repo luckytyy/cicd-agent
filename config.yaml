@@ -1,0 +1,60 @@
+# CI/CD Pipeline Self-Healing Agent 配置
+# ==========================================
+
+agent:
+  # 使用的通义千问模型
+  model_name: "qwen-max"
+  # 模型温度（越低越确定性）
+  temperature: 0.3
+  # 单次修复最大重试次数
+  max_retries: 3
+  # 是否在修复失败时通知人工
+  notify_on_failure: true
+
+gitlab:
+  # 监听的项目 ID 列表（GitLab 项目数字 ID）
+  watched_projects:
+    - 3
+    - 1
+  # 仅对以下分支的 Pipeline 失败触发修复
+  watched_branches:
+    - main
+    - master
+    - develop
+    - "release/*"
+    - "auto-fix/*"
+  # 自动分配 MR 审阅者的 GitLab 用户名
+  default_reviewers:
+    - root
+
+pipeline:
+  # 日志截取最大字符数（防止超长日志超出 token 限制）
+  max_log_chars: 8000
+  # 构建日志分析时关注的错误关键词
+  error_keywords:
+    - "ERROR"
+    - "FAILED"
+    - "Traceback"
+    - "Exception"
+    - "FATAL"
+    - "panic"
+    - "cannot find"
+    - "not found"
+    - "EACCES"
+    - "OOMKilled"
+
+rollback:
+  # SLO 错误率阈值（超过此值触发回滚）
+  error_rate_threshold: 0.01
+  # 监控间隔（秒）
+  check_interval_seconds: 30
+  # 监控持续时长（秒）
+  monitor_duration_seconds: 600
+  # Prometheus 查询模板
+  prometheus_query: 'rate(http_requests_total{status=~"5.."}[5m]) / rate(http_requests_total[5m])'
+
+notifications:
+  # 启用的通知渠道
+  enabled_channels: []
+  # 通知级别：all / failure_only / critical_only
+  level: "all"
